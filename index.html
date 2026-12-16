@@ -1,950 +1,264 @@
 <!doctype html>
-<html lang="ru" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F5F0E8" />
-    <title>PILATES & REFORMER STUDIO — БАКУ</title>
-    <meta name="description" content="Премиум студия пилатеса и реформера в Баку. Занятия в Port Baku, White City, на Низами. Цены в AZN, переключатель AZ/RU/EN. Первое занятие -50%." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,720;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SportsActivityLocation",
-      "name": "Pilates & Reformer Studio Baku",
-      "image": "https://pilatesbaku.az/assets/og-image.jpg",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "пр. Нефтяников, 88 (Port Baku Mall, 2 этаж)",
-        "addressLocality": "Баку",
-        "addressCountry": "AZ"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 40.3723,
-        "longitude": 49.8415
-      },
-      "url": "https://pilatesbaku.az",
-      "telephone": "+994125550188",
-      "priceRange": "35 ₼ - 450 ₼",
-      "openingHours": "Mo-Su 07:00-22:00"
-    }
-    </script>
-    <style>
-      :root {
-        --bg: #F5F0E8;
-        --surface: #FFFFFF;
-        --surface-border: #E8DFD4;
-        --text: #1A140D;
-        --text-muted: #7A6F65;
-        --accent: #C4A078;
-        --accent-hover: #B8946A;
-        --accent-glow: rgba(196, 160, 120, 0.15);
-        --dark: #120D0A;
-        --font-heading: 'Fraunces', serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --font-body: 'Plus Jakarta Sans', sans-serif;
-        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--font-body);
-        line-height: 1.6;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        opacity: 0.02;
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.02em; }
-      .display { font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; }
-
-      header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 90;
-        padding: 1.25rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(245, 240, 232, 0.9);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--surface-border);
-      }
-
-      .logo {
-        font-family: var(--font-heading);
-        font-size: 1.1rem;
-        font-weight: 650;
-        letter-spacing: -0.02em;
-        text-decoration: none;
-        color: var(--text);
-      }
-
-      .header-nav {
-        display: flex;
-        align-items: center;
-        gap: 2.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-      }
-
-      .hero {
-        position: relative;
-        min-height: 100vh;
-        padding: 9rem 2rem 5rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .hero-bg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 0;
-        overflow: hidden;
-      }
-
-      .hero-bg-text {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-family: var(--font-heading);
-        font-size: clamp(6rem, 18vw, 18rem);
-        font-weight: 720;
-        font-style: italic;
-        color: var(--accent);
-        opacity: 0.04;
-        white-space: nowrap;
-        pointer-events: none;
-        user-select: none;
-      }
-
-      .hero-fg {
-        position: relative;
-        z-index: 2;
-        max-width: 1280px;
-        margin: 0 auto;
-        width: 100%;
-      }
-
-      .hero-title {
-        font-size: clamp(2.8rem, 7vw, 6rem);
-        line-height: 1.02;
-        max-width: 900px;
-        color: var(--dark);
-      }
-
-      .hero-title span {
-        color: var(--accent);
-        font-style: italic;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        align-items: flex-end;
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--surface-border);
-      }
-
-      .hero-desc {
-        font-size: 1.2rem;
-        color: var(--text-muted);
-        max-width: 480px;
-      }
-
-      .hero-cta-card {
-        background: var(--surface);
-        border: 1px solid var(--surface-border);
-        padding: 2rem;
-        position: relative;
-        transition: border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
-      }
-
-      .hero-cta-card:hover {
-        border-color: var(--accent);
-        box-shadow: 0 20px 60px var(--accent-glow);
-      }
-
-      .cta-tag {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--accent);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-
-      .cta-offer {
-        font-family: var(--font-heading);
-        font-size: 2rem;
-        color: var(--dark);
-        line-height: 1.2;
-        margin-bottom: 1rem;
-      }
-
-      .cta-offer span {
-        color: var(--accent);
-      }
-
-      .cta-desc {
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        margin-bottom: 1.5rem;
-      }
-
-      .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1rem 2rem;
-        background: var(--dark);
-        color: var(--bg);
-        border: none;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-        transition: background 0.3s var(--ease-out), transform 0.2s;
-      }
-
-      .btn-primary:hover {
-        background: var(--accent);
-        transform: translateY(-2px);
-      }
-
-      section {
-        padding: 7rem 2rem;
-        max-width: 1280px;
-        margin: 0 auto;
-      }
-
-      .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: 4rem;
-        padding-bottom: 1.5rem;
-        border-bottom: 1px solid var(--surface-border);
-      }
-
-      .section-num {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--accent);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-      }
-
-      .section-title {
-        font-size: clamp(1.8rem, 4vw, 3rem);
-        color: var(--dark);
-      }
-
-      /* Membership Calculator (Bento) */
-      .calc-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-      }
-
-      .calc-left {
-        padding-right: 2rem;
-        border-right: 1px solid var(--surface-border);
-      }
-
-      .calc-step {
-        margin-bottom: 2.5rem;
-      }
-
-      .calc-step-label {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--accent);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: 1rem;
-        display: block;
-      }
-
-      .calc-options {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 1rem;
-      }
-
-      .calc-option {
-        padding: 1.5rem;
-        background: var(--surface);
-        border: 1px solid var(--surface-border);
-        cursor: pointer;
-        transition: all 0.3s var(--ease-out);
-        text-align: center;
-      }
-
-      .calc-option:hover {
-        border-color: var(--accent);
-      }
-
-      .calc-option.active {
-        border-color: var(--accent);
-        background: var(--accent-glow);
-      }
-
-      .calc-option-name {
-        font-family: var(--font-heading);
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .calc-option-desc {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        margin-bottom: 1rem;
-      }
-
-      .calc-option-price {
-        font-family: var(--font-mono);
-        font-size: 1.25rem;
-        color: var(--dark);
-      }
-
-      .calc-right {
-        background: var(--surface);
-        border: 1px solid var(--surface-border);
-        padding: 2.5rem;
-      }
-
-      .calc-summary-title {
-        font-family: var(--font-heading);
-        font-size: 1.5rem;
-        margin-bottom: 2rem;
-        padding-bottom: 1.5rem;
-        border-bottom: 1px solid var(--surface-border);
-      }
-
-      .summary-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 1rem;
-        font-size: 1rem;
-      }
-
-      .summary-row.total {
-        font-family: var(--font-mono);
-        font-size: 1.5rem;
-        color: var(--dark);
-        padding-top: 1rem;
-        margin-top: 1rem;
-        border-top: 1px solid var(--surface-border);
-      }
-
-      .summary-row .label { color: var(--text-muted); }
-      .summary-row .value { font-family: var(--font-mono); color: var(--dark); }
-
-      .btn-accent {
-        width: 100%;
-        padding: 1rem;
-        background: var(--accent);
-        color: var(--bg);
-        border: none;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-        margin-top: 1.5rem;
-        transition: background 0.3s var(--ease-out), transform 0.2s;
-      }
-
-      .btn-accent:hover {
-        background: var(--accent-hover);
-        transform: translateY(-2px);
-      }
-
-      /* Masters Grid (Numbered 01-04) */
-      .masters-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .master-card {
-        background: var(--surface);
-        border: 1px solid var(--surface-border);
-        padding: 2rem;
-        position: relative;
-        transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-      }
-
-      .master-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-4px);
-      }
-
-      .master-num {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--accent);
-        margin-bottom: 1rem;
-      }
-
-      .master-name {
-        font-family: var(--font-heading);
-        font-size: 1.25rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .master-spec {
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        margin-bottom: 1rem;
-      }
-
-      .master-cert {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--accent);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-      }
-
-      /* Locations */
-      .locations-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .location-card {
-        background: var(--surface);
-        border: 1px solid var(--surface-border);
-        padding: 2rem;
-        transition: border-color 0.3s var(--ease-out);
-      }
-
-      .location-card:hover {
-        border-color: var(--accent);
-      }
-
-      .location-name {
-        font-family: var(--font-heading);
-        font-size: 1.25rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .location-address {
-        color: var(--text-muted);
-        margin-bottom: 1rem;
-      }
-
-      .location-hours {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-      }
-
-      /* Bottom Nav */
-      .bottom-nav {
-        position: fixed;
-        bottom: 1.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 100;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(16px);
-        border: 1px solid var(--surface-border);
-        padding: 0.6rem 1.2rem;
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        border-radius: 100px;
-        box-shadow: 0 20px 40px rgba(18, 13, 10, 0.1);
-      }
-
-      .bottom-nav a {
-        color: var(--text-muted);
-        text-decoration: none;
-        font-family: var(--font-body);
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: color 0.2s;
-      }
-
-      .bottom-nav a:hover, .bottom-nav a.active {
-        color: var(--accent);
-      }
-
-      .nav-divider {
-        width: 1px;
-        height: 14px;
-        background: var(--surface-border);
-      }
-
-      .lang-switcher {
-        display: flex;
-        gap: 0.5rem;
-      }
-
-      .lang-btn {
-        background: none;
-        border: none;
-        color: var(--text-muted);
-        font-family: var(--font-body);
-        font-size: 0.75rem;
-        cursor: pointer;
-        padding: 2px 4px;
-      }
-
-      .lang-btn.active {
-        color: var(--accent);
-        font-weight: 600;
-      }
-
-      @media (max-width: 900px) {
-        .hero-grid { grid-template-columns: 1fr; }
-        .calc-grid { grid-template-columns: 1fr; }
-        .calc-left { padding-right: 0; border-right: none; border-bottom: 1px solid var(--surface-border); padding-bottom: 2rem; }
-        .bottom-nav { width: 92%; justify-content: space-between; overflow-x: auto; }
-        .hero-bg-text { font-size: clamp(4rem, 15vw, 10rem); }
-      }
-    </style>
-  </head>
-  <body>
-
-    <header>
-      <a href="./index.html" class="logo">PILATES STUDIO</a>
-      <nav class="header-nav">
-        <span>Port Baku Mall</span>
-        <span>White City</span>
-        <span>Низами 142</span>
-      </nav>
-    </header>
-
-    <div class="hero">
-      <div class="hero-bg">
-        <div class="hero-bg-text" id="hero-bg-text">REFORMER</div>
-      </div>
-      <div class="hero-fg">
-        <h1 class="hero-title display">
-          ПИЛАТЕС И РЕФОРМЕР<br />
-          В ЦЕНТРЕ <span>БАКУ</span>
-        </h1>
-        <div class="hero-grid">
-          <p class="hero-desc" id="hero-desc">
-            Классический пилатес на реформерах Balanced Body. Мастера с сертификацией PMA. Группы до 6 человек. Первое пробное занятие — со скидкой 50%.
-          </p>
-          <div class="hero-cta-card">
-            <div class="cta-tag">Новичку</div>
-            <div class="cta-offer">Первое занятие <span>35 ₼</span> вместо 70 ₼</div>
-            <p class="cta-desc" id="hero-cta-desc">Включает консультацию, подбор нагрузки и доступ к душу.</p>
-            <button class="btn-primary" id="trial-btn">
-              ЗАПИСАТЬСЯ
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section id="membership">
-      <div class="section-header">
-        <div>
-          <span class="section-num">01 // Абонементы</span>
-          <h2 class="section-title">ПОДБЕРИТЕ ФОРМАТ</h2>
-        </div>
-        <p class="display" style="font-size: 0.75rem; color: var(--text-muted);">КАЛЬКУЛЯТОР СТОИМОСТИ</p>
-      </div>
-
-      <div class="calc-grid">
-        <div class="calc-left">
-          <div class="calc-step">
-            <span class="calc-step-label">01 Тип занятий</span>
-            <div class="calc-options" id="type-options"></div>
-          </div>
-          <div class="calc-step">
-            <span class="calc-step-label">02 Количество в месяц</span>
-            <div class="calc-options" id="count-options"></div>
-          </div>
-          <div class="calc-step">
-            <span class="calc-step-label">03 Срок действия</span>
-            <div class="calc-options" id="term-options"></div>
-          </div>
-        </div>
-
-        <div class="calc-right">
-          <h3 class="calc-summary-title" id="summary-title">Ваш абонемент</h3>
-          <div class="summary-row"><span class="label" id="sum-type-label">Тип</span><span class="value" id="sum-type">—</span></div>
-          <div class="summary-row"><span class="label" id="sum-count-label">Занятий/мес</span><span class="value" id="sum-count">—</span></div>
-          <div class="summary-row"><span class="label" id="sum-term-label">Срок</span><span class="value" id="sum-term">—</span></div>
-          <div class="summary-row total"><span class="label" id="sum-total-label">Итого в месяц</span><span class="value" id="sum-total">0 ₼</span></div>
-          <button class="btn-accent" id="buy-btn">ОФОРМИТЬ АБОНЕМЕНТ</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="masters">
-      <div class="section-header">
-        <div>
-          <span class="section-num">02 // Мастера</span>
-          <h2 class="section-title">КОМАНДА</h2>
-        </div>
-        <p class="display" style="font-size: 0.75rem; color: var(--text-muted);">ЧЕТЫРЕ СЕРТИФИЦИРОВАННЫХ СПЕЦИАЛИСТА</p>
-      </div>
-
-      <div class="masters-grid" id="masters-grid"></div>
-    </section>
-
-    <section id="locations">
-      <div class="section-header">
-        <div>
-          <span class="section-num">03 // Локации</span>
-          <h2 class="section-title">ГДЕ ЗАНИМАЕМСЯ</h2>
-        </div>
-        <p class="display" style="font-size: 0.75rem; color: var(--text-muted);">ТРИ СТУДИИ В ЛУЧШИХ ТЦ БАКУ</p>
-      </div>
-
-      <div class="locations-grid">
-        <div class="location-card">
-          <h3 class="location-name">PORT BAKU MALL</h3>
-          <p class="location-address">пр. Нефтяников, 88 (2 этаж, بجوار 음식 코너)</p>
-          <p class="location-hours">Ежедневно 07:00–22:00</p>
-        </div>
-        <div class="location-card">
-          <h3 class="location-name">WHITE CITY</h3>
-          <p class="location-address">ул. Хейдара Алиева, 20 (ТЦ White City, 1 этаж)</p>
-          <p class="location-hours">Ежедневно 08:00–21:00</p>
-        </div>
-        <div class="location-card">
-          <h3 class="location-name">НИЗАМИ 142</h3>
-          <p class="location-address">ул. Низами, 142 (ТЦ «Парк Булвар», 3 этаж)</p>
-          <p class="location-hours">Ежедневно 08:00–21:00</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="bottom-nav">
-      <a href="../../index.html">КОФЕЙНЯ</a>
-      <a href="../agency-baku/index.html">СТУДИЯ</a>
-      <a href="./index.html" class="active">ПИЛАТЕС</a>
-      <a href="../barbershop-baku/index.html">БАРБЕР</a>
-      <a href="../dental-baku/index.html">СТОМАТОЛОГИЯ</a>
-      <a href="../detailing-baku/index.html">АВТО</a>
-
-      <div class="nav-divider"></div>
-
-      <div class="lang-switcher">
-        <button class="lang-btn" data-lang="az">AZ</button>
-        <button class="lang-btn active" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-      </div>
-    </div>
-
-    <script>
-      // ===== DATA =====
-      const types = [
-        { id: 'reformer', name: 'Реформер', desc: 'Группы до 6 чел.', basePrice: 70 },
-        { id: 'mat', name: 'Мат-пилатес', desc: 'Группы до 10 чел.', basePrice: 50 },
-        { id: 'personal', name: 'Персонал', desc: '1 на 1 с мастером', basePrice: 150 }
-      ];
-
-      const counts = [
-        { id: 4, label: '4 в месяц', multiplier: 1.0 },
-        { id: 8, label: '8 в месяц', multiplier: 0.95 },
-        { id: 12, label: '12 в месяц', multiplier: 0.9 }
-      ];
-
-      const terms = [
-        { id: 1, label: '1 месяц', discount: 0 },
-        { id: 3, label: '3 месяца', discount: 0.05 },
-        { id: 6, label: '6 месяцев', discount: 0.1 },
-        { id: 12, label: '12 месяцев', discount: 0.15 }
-      ];
-
-      const masters = [
-        { num: '01', name: 'Лейла Гасымова', spec: 'PMA Certified, 8 лет опыта. Специализация: постнатальный пилатес, реабилитация.', cert: 'PMA-CPT / Balanced Body' },
-        { num: '02', name: 'Айдан Məmmədov', spec: 'Polestar Pilates, 6 лет. Специализация: спортивная реабилитация, работа с профспортсменами.', cert: 'Polestar / PMA' },
-        { num: '03', name: 'Наргиз Əliyeva', spec: 'BASI Pilates, 5 лет. Специализация: классический пилатес, работа с хроническими болями.', cert: 'BASI Comprehensive' },
-        { num: '04', name: 'Рустам Хүсејнов', spec: 'Stott Pilates, 7 лет. Специализация: атлетическое кондиционирование, функциональное движение.', cert: 'Stott / Merrithew' }
-      ];
-
-      // ===== I18N =====
-      const i18n = {
-        ru: {
-          heroBgText: "REFORMER",
-          heroDesc: "Классический пилатес на реформерах Balanced Body. Мастера с сертификацией PMA. Группы до 6 человек. Первое пробное занятие — со скидкой 50%.",
-          trialTag: "Новичку",
-          trialOffer: "Первое занятие <span>35 ₼</span> вместо 70 ₼",
-          trialDesc: "Включает консультацию, подбор нагрузки и доступ к душу.",
-          trialBtn: "ЗАПИСАТЬСЯ",
-          membershipTitle: "ПОДБЕРИТЕ ФОРМАТ",
-          membershipSub: "КАЛЬКУЛЯТОР СТОИМОСТИ",
-          typeLabel: "01 Тип занятий",
-          countLabel: "02 Количество в месяц",
-          termLabel: "03 Срок действия",
-          summaryTitle: "Ваш абонемент",
-          sumTypeLabel: "Тип",
-          sumCountLabel: "Занятий/мес",
-          sumTermLabel: "Срок",
-          sumTotalLabel: "Итого в месяц",
-          buyBtn: "ОФОРМИТЬ АБОНЕМЕНТ",
-          mastersTitle: "КОМАНДА",
-          mastersSub: "ЧЕТЫРЕ СЕРТИФИЦИРОВАННЫХ СПЕЦИАЛИСТА",
-          locationsTitle: "ГДЕ ЗАНИМАЕМСЯ",
-          locationsSub: "ТРИ СТУДИИ В ЛУЧШИХ ТЦ БАКУ",
-          modalTitle: "ЗАЯВКА ПРИНЯТА",
-          modalDesc: "Детали отправлены менеджеру в Telegram (ID: 1646307627). Мы свяжемся в течение 15 минут для подтверждения времени."
-        },
-        az: {
-          heroBgText: "REFORMER",
-          heroDesc: "Balanced Body reformerlərində klassik pilates. PMA sertifikatı olan masterlər. Qruplar 6 şəxsədək. İlk sınav məşqi — 50% endirimlə.",
-          trialTag: "Yeni başlayanlar",
-          trialOffer: "İlk məşq <span>35 ₼</span> əvəzinə 70 ₼",
-          trialDesc: "Konsultasiya, yüklərin seçimi və duş imkani daxildir.",
-          trialBtn: "QEYD OLUN",
-          membershipTitle: "FORMATI SEÇİN",
-          membershipSub: "MƏBLƏĞ HESABLAMAQ",
-          typeLabel: "01 Məşq növü",
-          countLabel: "02 Ayda sayı",
-          termLabel: "03 Müddət",
-          summaryTitle: "Sizin abunementiniz",
-          sumTypeLabel: "Növ",
-          sumCountLabel: "Məşq sayı/ay",
-          sumTermLabel: "Müddət",
-          sumTotalLabel: "Ayın cəmi",
-          buyBtn: "ABUNEMENTI FORMALAŞDIRIN",
-          mastersTitle: "MASTERLƏR",
-          mastersSub: "DÖRD SERTİFİKATLI MÜXBİR",
-          locationsTitle: "HARADA MƏŞQ EDİRİK",
-          locationsSub: "BAKUNUN ƏN YAXŞI TCLƏRİNDƏ ÜÇ STUDIO",
-          modalTitle: "MÜRAÇİƏT QABUL OLUNDU",
-          modalDesc: "Təfərruatlar Telegram menecerinə göndərildi (ID: 1646307627). 15 dəqiqə ərzində vaxtı təsdiqləmək üçün əlaqə saxlayacağıq."
-        },
-        en: {
-          heroBgText: "REFORMER",
-          heroDesc: "Classical Pilates on Balanced Body reformers. PMA-certified masters. Groups up to 6. First trial session — 50% off.",
-          trialTag: "Newcomer",
-          trialOffer: "First session <span>35 ₼</span> instead of 70 ₼",
-          trialDesc: "Includes consultation, load selection, and shower access.",
-          trialBtn: "BOOK TRIAL",
-          membershipTitle: "CHOOSE YOUR FORMAT",
-          membershipSub: "PRICE CALCULATOR",
-          typeLabel: "01 Session Type",
-          countLabel: "02 Sessions per Month",
-          termLabel: "03 Term Length",
-          summaryTitle: "Your Membership",
-          sumTypeLabel: "Type",
-          sumCountLabel: "Sessions/mo",
-          sumTermLabel: "Term",
-          sumTotalLabel: "Monthly Total",
-          buyBtn: "GET MEMBERSHIP",
-          mastersTitle: "MASTERS",
-          mastersSub: "FOUR CERTIFIED SPECIALISTS",
-          locationsTitle: "WHERE WE TRAIN",
-          locationsSub: "THREE STUDIOS IN BAKU'S BEST MALLS",
-          modalTitle: "REQUEST RECEIVED",
-          modalDesc: "Details sent to Telegram manager (ID: 1646307627). We'll contact you within 15 minutes to confirm your time."
-        }
-      };
-
-      let currentLang = 'ru';
-      let selectedType = null;
-      let selectedCount = null;
-      let selectedTerm = null;
-
-      // ===== RENDER FUNCTIONS =====
-      function renderOptions(containerId, items, selectedId, onSelect, renderItem) {
-        const container = document.getElementById(containerId);
-        container.innerHTML = items.map(item => `
-          <div class="calc-option ${item.id === selectedId ? 'active' : ''}" data-id="${item.id}">
-            ${renderItem(item)}
-          </div>
-        `).join('');
-        container.querySelectorAll('.calc-option').forEach(el => {
-          el.addEventListener('click', () => onSelect(el.dataset.id));
-        });
-      }
-
-      function renderTypeOptions() {
-        renderOptions('type-options', types, selectedType, (id) => {
-          selectedType = id;
-          updateCalc();
-        }, item => `
-          <div class="calc-option-name">${item.name}</div>
-          <div class="calc-option-desc">${item.desc}</div>
-          <div class="calc-option-price">${item.basePrice} ₼ / занятие</div>
-        `);
-      }
-
-      function renderCountOptions() {
-        renderOptions('count-options', counts, selectedCount, (id) => {
-          selectedCount = id;
-          updateCalc();
-        }, item => `
-          <div class="calc-option-name">${item.label}</div>
-          <div class="calc-option-price">${selectedType ? Math.round(types.find(t => t.id === selectedType).basePrice * item.multiplier) : '—'} ₼ / занятие</div>
-        `);
-      }
-
-      function renderTermOptions() {
-        renderOptions('term-options', terms, selectedTerm, (id) => {
-          selectedTerm = id;
-          updateCalc();
-        }, item => `
-          <div class="calc-option-name">${item.label}</div>
-          <div class="calc-option-desc">${item.discount > 0 ? 'Скидка ' + Math.round(item.discount * 100) + '%' : 'Без скидки'}</div>
-        `);
-      }
-
-      function updateCalc() {
-        renderCountOptions();
-        renderTermOptions();
-
-        const t = types.find(x => x.id === selectedType);
-        const c = counts.find(x => x.id === selectedCount);
-        const tr = terms.find(x => x.id === selectedTerm);
-
-        if (t && c && tr) {
-          const baseMonthly = t.basePrice * c.multiplier * c.id;
-          const discounted = baseMonthly * (1 - tr.discount);
-          const monthly = Math.round(discounted / tr.id);
-
-          document.getElementById('sum-type').innerText = t.name;
-          document.getElementById('sum-count').innerText = c.label;
-          document.getElementById('sum-term').innerText = tr.label;
-          document.getElementById('sum-total').innerText = monthly + ' ₼';
-        } else {
-          document.getElementById('sum-type').innerText = '—';
-          document.getElementById('sum-count').innerText = '—';
-          document.getElementById('sum-term').innerText = '—';
-          document.getElementById('sum-total').innerText = '0 ₼';
-        }
-      }
-
-      function renderMasters() {
-        const grid = document.getElementById('masters-grid');
-        grid.innerHTML = masters.map(m => `
-          <div class="master-card">
-            <div class="master-num">${m.num}</div>
-            <h3 class="master-name">${m.name}</h3>
-            <p class="master-spec">${m.spec}</p>
-            <div class="master-cert">${m.cert}</div>
-          </div>
-        `).join('');
-      }
-
-      // ===== I18N SWITCH =====
-      function switchLang(lang) {
-        currentLang = lang;
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
-
-        const t = i18n[lang];
-        document.getElementById('hero-bg-text').innerText = t.heroBgText;
-        document.getElementById('hero-desc').innerText = t.heroDesc;
-        document.getElementById('trial-btn').childNodes[0].nodeValue = t.trialBtn + ' ';
-        document.querySelector('.cta-tag').innerText = t.trialTag;
-        document.querySelector('.cta-offer').innerHTML = t.trialOffer;
-        document.querySelector('.cta-desc').innerText = t.trialDesc;
-
-        document.querySelector('#membership .section-title').innerText = t.membershipTitle;
-        document.querySelector('#membership .display').innerText = t.membershipSub;
-        document.querySelector('.calc-step-label').innerText = t.typeLabel;
-        document.querySelectorAll('.calc-step-label')[1].innerText = t.countLabel;
-        document.querySelectorAll('.calc-step-label')[2].innerText = t.termLabel;
-        document.getElementById('summary-title').innerText = t.summaryTitle;
-        document.getElementById('sum-type-label').innerText = t.sumTypeLabel;
-        document.getElementById('sum-count-label').innerText = t.sumCountLabel;
-        document.getElementById('sum-term-label').innerText = t.sumTermLabel;
-        document.getElementById('sum-total-label').innerText = t.sumTotalLabel;
-        document.getElementById('buy-btn').innerText = t.buyBtn;
-
-        document.querySelector('#masters .section-title').innerText = t.mastersTitle;
-        document.querySelector('#masters .display').innerText = t.mastersSub;
-
-        document.querySelector('#locations .section-title').innerText = t.locationsTitle;
-        document.querySelector('#locations .display').innerText = t.locationsSub;
-
-        renderTypeOptions();
-        renderCountOptions();
-        renderTermOptions();
-      }
-
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchLang(btn.dataset.lang));
-      });
-
-      // ===== FORM HANDLING =====
-      function showModal(message) {
-        alert(message);
-      }
-
-      document.getElementById('trial-btn').addEventListener('click', () => {
-        const text = `🧘 *НОВАЯ ЗАЯВКА НА ПРОБНОЕ ЗАНЯТИЕ*\n` +
-          `Студия: Pilates & Reformer Studio Baku\n` +
-          `Тип: Пробное занятие (35 AZN)\n` +
-          `Target Chat ID: 1646307627`;
-        showModal(i18n[currentLang].modalTitle + '\n\n' + text);
-      });
-
-      document.getElementById('buy-btn').addEventListener('click', () => {
-        if (!selectedType || !selectedCount || !selectedTerm) {
-          alert('Выберите все параметры абонемента');
-          return;
-        }
-        const t = types.find(x => x.id === selectedType);
-        const c = counts.find(x => x.id === selectedCount);
-        const tr = terms.find(x => x.id === selectedTerm);
-        const baseMonthly = t.basePrice * c.multiplier * c.id;
-        const discounted = baseMonthly * (1 - tr.discount);
-        const monthly = Math.round(discounted / tr.id);
-
-        const text = `🧘 *НОВЫЙ АБОНЕМЕНТ*\n` +
-          `Студия: Pilates & Reformer Studio Baku\n` +
-          `Тип: ${t.name}\n` +
-          `Занятий в месяц: ${c.label}\n` +
-          `Срок: ${tr.label}\n` +
-          `Ежемесячно: ${monthly} AZN\n` +
-          `Target Chat ID: 1646307627`;
-        showModal(i18n[currentLang].modalTitle + '\n\n' + text);
-      });
-
-      // ===== INIT =====
-      renderTypeOptions();
-      renderCountOptions();
-      renderTermOptions();
-      renderMasters();
-    </script>
-  <div class="whatsapp-cta">
-      <a href="https://wa.me/?text=encodeURIComponent('Salam! Mən {service} məlumat istəyirəm. Məbləq: {price} ₼. İlə contacting: +994 50 555 33 22')" target="_blank" class="btn-primary w-full md:w-auto">Əlaqə əlavə et WhatsApp-da</a>
-    </div></body>
-</html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilates &amp; Reformer · Bakı · Pilates studiyası</title>
+<meta name="description" content="Reformerdə, döşəkdə və ya fərdi məşq edin. Ayda neçə dəfə gəlmək istədiyinizi seçin.">
+<meta name="theme-color" content="#f8f4eb">
+<link rel="icon" href="data:,">
+<style>:root{--bg:#f8f4eb;--fg:#313f34;--accent:#435e43;--surface:#fffdf7;--soft:#e6ecdf;--on:#ffffff;--round:26px;--line:color-mix(in srgb,var(--fg) 22%,transparent);--cols:1}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;font:16px/1.54 'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a,button,select,input{color:inherit;font:inherit}
+a{text-decoration:none}button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1200px,90%);margin-inline:auto}
+header,footer,.langs,.row,.total,.links a,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{min-height:84px}.brand{font-size:clamp(1.15rem,2vw,1.62rem);font-weight:700;letter-spacing:-.05em}
+nav{gap:2rem;margin-left:auto;margin-right:1.6rem;font-size:.94rem}
+nav a:hover,footer a:hover{color:var(--accent)}
+.langs{gap:2px}.langs button{font-size:.83rem;font-weight:600;background:none;border:none;padding:10px;min-width:38px;border-radius:var(--round)}
+.langs [aria-pressed=true]{color:var(--on);background:var(--accent)}
+.hero{position:relative;min-height:min(680px,79svh);display:grid;align-items:center;isolation:isolate}
+img{display:block;width:100%;object-fit:cover}.hero img{position:absolute;height:100%;inset:0;z-index:-2;object-position:center}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0909ed 0%,#0b0b0c99 35%,transparent 80%),linear-gradient(0deg,#0005,transparent 70%)}
+.copy{padding:5.6rem 0;width:46%;max-width:590px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:540;line-height:1.03;letter-spacing:-.046em;text-wrap:balance}
+h1{font-size:clamp(3rem,5.8vw,5.6rem);margin:20px 0}h2{font-size:clamp(2rem,4.1vw,4.1rem);margin-bottom:1.5rem}
+.eyebrow{font-size:.79rem;font-weight:700;color:var(--accent);letter-spacing:.13em;text-transform:uppercase}
+.lede{font-size:clamp(1.02rem,1.35vw,1.25rem);max-width:40ch;margin:0 0 2rem}
+.btn{display:inline-flex;justify-content:space-between;gap:1.7em;align-items:center;border-radius:var(--round);padding:1rem 1.5rem;background:var(--accent);color:var(--on);font-weight:650;transition:transform .22s}
+.btn:hover{transform:translateY(-2px)}.btn:after{content:"↘";font-size:1.3em;line-height:1}
+.dental .hero,.pilates .hero,.agency .hero{width:min(1200px,90%);margin:1.2rem auto 0;min-height:0}
+.dental .hero:after,.pilates .hero:after,.agency .hero:after{display:none}
+:is(.dental,.pilates,.agency) .hero .wrap{width:100%}
+:is(.dental,.pilates,.agency) .hero img{inset:0 0 0 auto;width:51%;border-radius:var(--round)}
+.dental .hero img{border-radius:120px 20px 20px 20px;object-position:55%}
+.pilates .hero img{border-radius:44% 44% 6px 6px}
+.barbershop h1,.barbershop h2,.barbershop .brand,.pilates h1,.pilates h2,.pilates .brand{font-family:Georgia,serif;font-weight:400}
+.detailing h1,.agency h1,.detailing h2{font-weight:750;letter-spacing:-.065em}
+.detailing .hero{align-items:end;min-height:clamp(540px,47vw,780px)}
+.detailing .hero:after{background:linear-gradient(0deg,#06070aeb,transparent 85%),linear-gradient(90deg,#080809e6,transparent 64%)}
+.detailing .copy{padding-bottom:3.3rem}
+.agency .hero img{object-position:45%;height:88%;top:6%}
+.agency .brand{letter-spacing:.1em}
+#order,#gallery{margin-block:clamp(4.8rem,9vw,9rem)}
+#order{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start;gap:7%}
+.intro,.note,small,footer{opacity:.82}.intro{max-width:54ch;margin-bottom:1.6rem}
+.ticket{padding:clamp(1.2rem,3.3vw,2.8rem);background:var(--surface);border:1px solid var(--line);position:sticky;top:24px;border-radius:var(--round)}
+.ticket h3{font-size:1.5rem}.summary{padding:0;list-style:none;max-height:11rem;overflow:auto}
+.summary li{padding:.4rem 0;font-size:.94rem;display:flex;justify-content:space-between;gap:12px}
+.total{border-top:1px solid var(--line);padding:1.25rem 0}.total output{font-size:1.6rem;font-weight:650}
+output,b{white-space:nowrap}.wa{width:100%}.wa:after,.links a:after{content:'↗'}
+.wa[aria-disabled=true]{opacity:.52;cursor:default;transform:none}.note{font-size:.88rem;margin-top:.9rem}
+.row{padding:1.1rem .8rem;border-top:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:1px solid var(--line)}.row:hover,.row:has(:checked){background:var(--soft)}
+.row span{flex:1}.row small{display:block;margin-top:5px}
+.row input{width:21px;height:21px;margin:0;accent-color:var(--accent);flex:none;cursor:pointer}
+.agency .row{padding:1.45rem 1.1rem}.agency .row b,.agency .row strong{font-size:1.3rem}
+.pickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:1rem;margin:1rem 0}
+select,input:not([type=radio],[type=checkbox]){padding:.72rem .55rem;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:block;width:100%;min-width:0;margin-top:6px}
+.pickers label{min-width:0}.ticket button{border:0;border-bottom:1px solid currentColor;background:none;padding:0;font-size:.9rem}
+.photos{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.photos img{border-radius:var(--round);aspect-ratio:4/3}
+.dental .photos img{aspect-ratio:4/5;object-position:50% 18%}
+.barbershop .photos img{aspect-ratio:1/1;object-position:50% 18%}
+figcaption{margin-top:.85rem;font-size:1.12rem}
+.pilates #gallery,.agency #gallery{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.links a{border-top:1px solid var(--line);padding:1rem 0;font-size:1.1rem}.links a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:2rem 0 2.7rem;flex-wrap:wrap;font-size:.93rem}
+footer p{margin-top:.35rem}footer strong{font-size:1.1rem}
+@media(max-width:900px){nav{display:none}.hero .copy{padding-block:3rem}.copy h1{font-size:clamp(2.65rem,6.1vw,4rem)}#order{gap:4%}}
+@media(max-width:740px){
+header{min-height:66px}.hero .copy{overflow-wrap:anywhere}h2{overflow-wrap:anywhere}
+.agency .copy h1{letter-spacing:-.055em}.agency .brand{letter-spacing:.08em}.brand{font-size:1.06rem}.langs button{padding:9px 7px;min-width:34px}
+body .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0!important;width:100%;margin:0 auto!important}
+body .hero img,:is(.pilates,.dental,.agency) .hero img{position:static;width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+body .hero:after{display:none}.hero .copy{padding:1.65rem 0 0;width:100%}
+.dental .hero img,.pilates .hero img{border-radius:2rem 2rem 6px 6px}.agency .hero img{border-radius:10px}
+h1{margin:.8rem 0}.copy h1{font-size:clamp(2.45rem,10vw,3.7rem)}
+.lede{margin:0 0 1.3rem}.eyebrow{font-size:.72rem}
+#order,.pilates #gallery,.agency #gallery{display:block}.ticket{margin-top:1.6rem;position:static}.photos{grid-template-columns:1fr}
+#order,#gallery{margin-block:3.7rem}.row{padding:1rem .3rem;gap:.6rem}.agency .row{padding:.9rem .6rem}.agency .row b{font-size:1.08rem}
+.photos img{max-height:460px}.photo:first-child{margin-top:0}.photos figure{margin-top:1rem}
+footer{display:grid}.btn{padding:.95rem 1.15rem}.pickers{grid-template-columns:repeat(2,minmax(0,1fr))}.pickers label:only-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.photos figure{overflow:hidden;background:var(--surface);border-radius:var(--round)}
+.photos figcaption{padding:1rem;margin:0;font-weight:600}
+.photos figure img{transition:transform .45s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.photos figure:hover img{transform:scale(1.025)}}
+</style></head>
+<body class="pilates" id="top">
+<header class="wrap"><a href="#top" class="brand">Pilates &amp; Reformer</a>
+<nav><a href="#gallery" data-i="5"></a><a href="#order" data-i="4"></a><a href="#contact" data-i="contact"></a></nav>
+<div class="langs" role="group" aria-label="Dil / Язык / Language"><button data-lang="az">AZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header>
+<main>
+<section class="hero"><img src="./assets/hero.jpg" srcset="./assets/screen/hero.jpg 1920w, ./assets/hero.jpg 7680w" sizes="(max-width: 740px) 95vw, (max-width: 1200px) 80vw, 100vw" data-alt="0" alt="Reformer zalı" fetchpriority="high" decoding="async">
+<div class="wrap"><div class="copy"><p class="eyebrow" data-i="0">Bakı · Pilates studiyası</p><h1 data-i="1">Öz ritminizdə</h1>
+<p class="lede" data-i="2">Reformerdə, döşəkdə və ya fərdi məşq edin. Ayda neçə dəfə gəlmək istədiyinizi seçin.</p>
+<a class="btn" href="#order" data-i="3">Abunə seç</a></div></div></section>
+<div class="wrap">
+<section id="order">
+<div><h2 data-i="4">Məşq planı</h2><p class="intro" data-i="6"></p>
+<form id="form"><div id="serviceList"></div><div class="pickers" id="plan"><label><span data-i="visits"></span><select id="visits"><option>4</option><option value="8">8 (−5%)</option><option value="12">12 (−10%)</option></select></label><label><span data-i="term"></span><select id="term"><option>1</option><option value="3">3 (−5%)</option><option value="6">6 (−10%)</option><option value="12">12 (−15%)</option></select></label></div></form></div>
+<aside class="ticket"><div style="display:flex;justify-content:space-between;gap:.75rem"><h3 data-i="check"></h3><button id="reset" data-i="clear"></button></div>
+<ul class="summary"></ul><div class="total"><span data-i="total"></span><output id="amount" aria-live="polite">0 ₼</output></div>
+<a class="btn wa" id="whatsapp" target="_blank" rel="noopener noreferrer" data-i="wa"></a>
+<p class="note" data-i="note"></p></aside></section>
+<section id="gallery"><div><h2 data-i="5">Studiyada məşq</h2></div><div class="photos"><figure><img src="./assets/class.jpg"  data-alt="1" alt="Məşqçi ilə fərdi məşq" loading="lazy" decoding="async"><figcaption data-alt-label="1">Məşqçi ilə fərdi məşq</figcaption></figure></div></section>
+</div></main>
+<footer class="wrap" id="contact"><div><strong data-i="contact"></strong><p>WhatsApp · <span data-i="number">Nömrə 5 dəqiqəyə qoşulur</span></p></div>
+<span data-i="demo"></span><a href="#top"><span data-i="top"></span> ↑</a></footer>
+<script>
+const config={
+  "key": "pilates",
+  "brand": "Pilates & Reformer",
+  "palette": [
+    "#f8f4eb",
+    "#313f34",
+    "#435e43",
+    "#fffdf7",
+    "#e6ecdf",
+    "#ffffff"
+  ],
+  "copy": [
+    "Bakı · Pilates studiyası|Студия пилатеса в Баку|Pilates studio · Baku",
+    "Öz ritminizdə|В своём ритме|At your pace",
+    "Reformerdə, döşəkdə və ya fərdi məşq edin. Ayda neçə dəfə gəlmək istədiyinizi seçin.|На реформере, на коврике или с тренером один на один. Выберите, сколько раз в месяц вам удобно заниматься.|Choose a reformer, mat or one-to-one session. Set the number of visits to suit your month.",
+    "Abunə seç|Выбрать абонемент|Choose a pass",
+    "Məşq planı|План занятий|Your practice",
+    "Studiyada məşq|Как проходит занятие|Inside the studio",
+    "Qiymətlər bir məşq üçündür. Aşağıda bütün dövr üçün məbləği görəcəksiniz.|В списке указана цена занятия. В итог входит весь срок абонемента.|Each price is per class. The total covers the entire pass.",
+    "Salam! Məşq cədvəlini göndərə bilərsiniz?|Здравствуйте! Пришлите, пожалуйста, расписание занятий.|Hello! Could you send me the class schedule?"
+  ],
+  "photos": [
+    [
+      "hero",
+      "Reformer zalı|Зал с реформерами|Reformer studio"
+    ],
+    [
+      "class",
+      "Məşqçi ilə fərdi məşq|Занятие на реформере|Reformer session"
+    ]
+  ],
+  "items": [
+    [
+      70,
+      "Reformer · 6 nəfərədək|Реформер · до 6 человек|Reformer · up to 6"
+    ],
+    [
+      50,
+      "Döşəkdə · 10 nəfərədək|На коврике · до 10 человек|Mat · up to 10"
+    ],
+    [
+      150,
+      "Fərdi məşq|С тренером один на один|One-to-one"
+    ],
+    [
+      35,
+      "İlk sınaq məşqi|Пробное занятие|Trial class"
+    ]
+  ],
+  "options": []
+};
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const {key,items,copy,options}=config;
+const langs=['az','ru','en'],langKey=key+'.lang.v3',params=new URLSearchParams(location.search);
+let lang=params.get('lang');
+if(!langs.includes(lang))try{lang=localStorage.getItem(langKey)}catch{}
+if(!langs.includes(lang))lang='az';
+const t=s=>s.split('|')[langs.indexOf(lang)];
+const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:2})+' ₼';
+const single=['agency','pilates'].includes(key);
+const basket=new Set(single?[0]:[]);
+const labels={
+contact:'Əlaqə|Контакты|Contact',
+number:'Nömrə 5 dəqiqəyə qoşulur|Номер подключается за 5 минут|We can connect your number in 5 minutes',
+check:'Seçiminiz|Ваш выбор|Your selection', total:'Cəmi|Итого|Total',
+clear:'Sıfırla|Сбросить|Reset',empty:'Xidmət seçin|Выберите услугу|Select a service',
+wa:'WhatsApp-da yaz|Написать в WhatsApp|Open WhatsApp',
+note:'WhatsApp-da alıcını seçib mesajı yoxlayın.|В WhatsApp выберите получателя и проверьте текст.|Select a recipient and review the draft in WhatsApp.',
+demo:'Nümunə sayt · Qiymətlər şərtidir|Демонстрационный сайт · Цены для примера|Sample site · Illustrative prices',
+top:'Yuxarı|Наверх|Back to top',
+visits:'Ayda məşq sayı|Занятий в месяц|Classes per month',term:'Ay sayı|Срок в месяцах|Months',
+date:'İstədiyiniz tarix|Желаемая дата|Preferred date',time:'Saat|Время|Time',
+per:'Ayda|В месяц|Per month',minutes:'dəq.|мин|min',
+};
+const car=key==='detailing',fit=key==='pilates',barber=key==='barbershop',agency=key==='agency';
+const duration=[40,25,55,30,20,30,15,40,45,25,30,90];
+function render(){
+ document.documentElement.lang=lang;
+ document.title=config.brand+' · '+t(copy[0]);
+ all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ all('[data-i]').forEach(e=>e.textContent=t(copy[e.dataset.i]||labels[e.dataset.i]));
+ all('[data-alt]').forEach((el)=>el.alt=t(config.photos[el.dataset.alt][1]));
+ all('[data-alt-label]').forEach(el=>el.textContent=t(config.photos[el.dataset.altLabel][1]));
+ all('[data-site]').forEach(a=>{a.textContent=t(a.dataset.title);a.href='https://ferid-agazade.github.io/'+a.dataset.site+'-baku/?lang='+lang});
+ if(car){
+   $('#carLabel').textContent=t(options[0]);
+   all('#car option').forEach((op,i)=>op.textContent=t(options[i+1])+['',' × 1.3',' × 1.5'][i])
+ }
+ $('#serviceList').innerHTML=items.map(([cost,name],i)=>{
+   const detail=agency?t(options[i]):barber?duration[i]+' '+t(labels.minutes):'';
+   return `<label class="row"><input name="service" type="${single?'radio':'checkbox'}" value="${i}" ${basket.has(i)?'checked':''}><span><strong>${t(name)}</strong>${detail?'<small>'+detail+'</small>':''}</span><b></b></label>`
+ }).join('');
+ calculate()
+}
+function calculate(){
+ const factor=car?Number($('#car').value):1, entries=[],lines=[t(copy[7])];
+ if(car){entries.push(t(options[1+$('#car').selectedIndex]))}
+ let total=0,mins=0;
+ all('.row').forEach((row,i)=>{
+   const [base,name]=items[i],cost=base*factor;
+   row.querySelector('b').textContent=money(cost);
+   if(!basket.has(i))return;
+   total+=cost;mins+=duration[i]||0;
+   entries.push(t(name)+' · '+money(cost))
+ });
+ if(fit){
+  const trial=basket.has(3);
+  $('#plan').hidden=trial;$('#plan').style.display=trial?'none':'';
+  if(!trial){
+    const visits=+$('#visits').value,term=+$('#term').value;
+    const monthly=total*visits*({4:1,8:.95,12:.90})[visits]*({1:1,3:.95,6:.90,12:.85})[term];
+    total=Math.round(monthly*term*100)/100;
+    entries.push(t(labels.visits)+' · '+visits,t(labels.term)+' · '+term,t(labels.per)+' · '+money(monthly))
+  }
+ }
+ if(barber){
+  if(mins)entries.push(mins+' '+t(labels.minutes));
+  for(const id of ['date','time'])if($('#'+id).value)entries.push(t(labels[id])+' · '+$('#'+id).value)
+ }
+ const summary=$('.summary');
+ summary.replaceChildren();
+ for(const txt of basket.size?entries:[t(labels.empty)]){
+  let li=document.createElement('li');li.textContent=txt;summary.append(li)
+ }
+ $('#amount').textContent=money(total);
+ lines.push(...entries,t(labels.total)+' '+money(total));
+ const wa=$('#whatsapp'),can=basket.size>0 && $('#form').checkValidity();
+ wa.setAttribute('aria-disabled',String(!can));
+ if(can)wa.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));else wa.removeAttribute('href')
+}
+if(barber){
+ $('#date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Baku'}).format(new Date())
+}
+$('#form').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.name==='service'){
+  const n=Number(el.value);if(single)basket.clear();if(el.checked)basket.add(n);else basket.delete(n)
+ }
+ calculate()
+});
+$('#form').onsubmit=e=>e.preventDefault();
+$('#reset').onclick=()=>{basket.clear();if(single)basket.add(0);$('#form').reset();render()};
+all('[data-lang]').forEach(b=>b.onclick=()=>{
+ lang=b.dataset.lang;
+ try{localStorage.setItem(langKey,lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+ render()
+});
+render();
+
+</script></body></html>
